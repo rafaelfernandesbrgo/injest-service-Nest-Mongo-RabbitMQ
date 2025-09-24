@@ -1,4 +1,4 @@
-# Adentris Event Management System
+# Injest Event Management System
 
 A scalable microservice built with NestJS that handles event processing using RabbitMQ message queues and MongoDB for data persistence.
 
@@ -15,7 +15,7 @@ This application follows a microservice architecture with:
 1. **Controller Layer**: Receives HTTP requests and publishes messages to RabbitMQ queue
 2. **Message Producer**: Sends events to RabbitMQ queue and returns immediate HTTP 200 response
 3. **Message Consumer**: Processes events from the queue asynchronously
-4. **Database Layer**: Persists processed events to MongoDB with a 5-second delay (as specified)
+4. **Database Layer**: Persists processed events to MongoDB with a 5-second delay (to stress the system)
 
 ## 🚀 Quick Start
 
@@ -30,7 +30,7 @@ This application follows a microservice architecture with:
 
    ```bash
    git clone <repository-url>
-   cd adentris
+   cd <repository-name>
    ```
 
 2. **Install dependencies and start all services**
@@ -42,7 +42,7 @@ This application follows a microservice architecture with:
 
 This command will build and start three containerized services:
 
-- **NestJS Application** (Port 3000)
+- **NestJS Application** (Port 3001)
 - **RabbitMQ** with Management UI (Ports 5672, 15672)
 - **MongoDB** (Port 27017)
 
@@ -66,13 +66,13 @@ The application exposes three main endpoints:
 
 ```bash
 # Get all events
-curl --location 'http://localhost:3000/events'
+curl --location 'http://localhost:3001/events'
 
 # Get a specific event by ID
-curl --location 'http://localhost:3000/events/:_id'
+curl --location 'http://localhost:3001/events/:_id'
 
 # Create a new event
-curl --location 'http://localhost:3000/events' \
+curl --location 'http://localhost:3001/events' \
 --header 'Content-Type: application/json' \
 --data '{
     "patientId": "patient-123",
@@ -90,9 +90,9 @@ curl --location 'http://localhost:3000/events' \
 
 ### Useful URLs
 
-- **Application API**: `http://localhost:3000`
+- **Application API**: `http://localhost:3001`
 - **RabbitMQ Management UI**: `http://localhost:15672`
-- **MongoDB Connection**: `mongodb://localhost:27017/adentris`
+- **MongoDB Connection**: `mongodb://localhost:27017/injest`
 
 ### Available Scripts
 

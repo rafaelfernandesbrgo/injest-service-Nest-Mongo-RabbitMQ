@@ -1,5 +1,5 @@
 {
-  "name": "adentris",
+  "name": "injest",
   "version": "0.0.1",
   "description": "",
   "author": "",
@@ -8,7 +8,7 @@
   "scripts": {
     "start:all": "docker-compose up --build",
     "start:nest": "nest start --watch",
-    "docker:stop": " docker-compose down"
+    "docker:stop": "docker-compose down --volumes --remove-orphans"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",

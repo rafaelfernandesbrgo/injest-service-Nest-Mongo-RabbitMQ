@@ -4,8 +4,8 @@ services:
   app:
     build: .
     ports:
-      - '3000:3000'
-      - '9229:9229'
+      - '3001:3000'
+      - '9230:9229'
     environment:
       - NODE_ENV=development
       - MONGODB_URI=${MONGODB_URI}
@@ -26,7 +26,7 @@ services:
     ports:
       - '27017:27017'
     environment:
-      - MONGO_INITDB_DATABASE=adentris
+      - MONGO_INITDB_DATABASE=${MONGO_INITDB_DATABASE}
     volumes:
       - mongo_data:/data/db
     restart: unless-stopped
